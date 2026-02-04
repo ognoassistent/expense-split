@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Split - Ausgaben teilen</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-hand-holding-usd"></i>
+                <div class="logo-text">
+                    <h1>Expense Split</h1>
+                    <p>Teile Ausgaben fair mit deiner Gruppe</p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Setup Section -->
+            <section class="setup-section" id="setup-section">
+                <h2>👥 Wer ist dabei?</h2>
+                
+                <div class="participants-input">
+                    <div id="participants-list" class="participants-list">
+                        <input type="text" class="participant-input" placeholder="Name eingeben...">
+                    </div>
+                    
+                    <button id="add-participant" class="btn-secondary">
+                        <i class="fas fa-plus"></i> Weitere Person
+                    </button>
+                </div>
+
+                <div class="group-info">
+                    <input type="text" id="group-name" placeholder="Gruppenname (z.B. "Urlaub 2024")">
+                    
+                    <select id="currency">
+                        <option value="€">€ Euro</option>
+                        <option value="$">$ Dollar</option>
+                        <option value="£">£ Pfund</option>
+                        <option value="CHF">CHF Franken</option>
+                    </select>
+                </div>
+
+                <button id="start-btn" class="btn-primary">
+                    <i class="fas fa-arrow-right"></i> Los geht's
+                </button>
+            </section>
+
+            <!-- Main App (hidden initially) -->
+            <div id="app-section" class="app-section hidden">
+                
+                <!-- Group Header -->
+                <div class="group-header">
+                    <h2 id="display-group-name">Gruppe</h2>
+                    
+                    <div class="group-actions">
+                        <button id="edit-group" class="btn-icon" title="Gruppe bearbeiten">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        
+                        <button id="export-btn" class="btn-icon" title="Als JSON exportieren">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        
+                        <button id="reset-btn" class="btn-icon" title="Neue Gruppe">
+                            <i class="fas fa-plus-circle"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-bar">
+                    <div class="stat">
+                        <span class="stat-label">Gesamtausgaben</span>
+                        <span class="stat-value" id="total-expenses">€0,00</span>
+                    </div>
+                    
+                    <div class="stat">
+                        <span class="stat-label">Pro Person</span>
+                        <span class="stat-value" id="per-person">€0,00</span>
+                    </div>
+                    
+                    <div class="stat">
+                        <span class="stat-label">Transaktionen</span>
+                        <span class="stat-value" id="transaction-count">0</span>
+                    </div>
+                </div>
+
+                <!-- Add Expense -->
+                <section class="add-expense-section">
+                    <h3>💰 Ausgabe hinzufügen</h3>
+                    
+                    <form id="expense-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Beschreibung</label>
+                                <input type="text" id="expense-desc" placeholder="z.B. Abendessen" required>
+                            </div>
+                            
+                            <div class="form-group small">
+                                <label>Betrag</label>
+                                <input type="number" id="expense-amount" placeholder="0,00" min="0" step="0.01" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Bezahlt von</label>
+                                <select id="expense-payer"></select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Datum</label>
+                                <input type="date" id="expense-date">
+                            </div>
+                        </div>
+
+                        <div class="form-group split-group">
+                            <label>Aufgeteilt zwischen</label>
+                            
+                            <div id="split-with" class="split-options">
+                                <!-- Dynamisch generiert -->
+                            </div>
+                            
+                            <div class="split-actions">
+                                <button type="button" id="select-all" class="btn-small">Alle</button>
+                                <button type="button" id="select-none" class="btn-small">Keine</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-plus"></i> Ausgabe hinzufügen
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Expenses List -->
+                <section class="expenses-section">
+                    <h3>📝 Ausgaben</h3>
+                    
+                    <div id="expenses-list" class="expenses-list">
+                        <!-- Dynamisch generiert -->
+                    </div>
+                    
+                    <div id="no-expenses" class="empty-state">
+                        <i class="fas fa-receipt"></i>
+                        <p>Noch keine Ausgaben</p>
+                    </div>
+                </section>
+
+                <!-- Balances -->
+                <section class="balances-section">
+                    <h3>⚖️ Bilanz</h3>
+                    
+                    <div id="balances-list" class="balances-list">
+                        <!-- Dynamisch generiert -->
+                    </div>
+                </section>
+
+                <!-- Settlements -->
+                <section class="settlements-section">
+                    <h3>💸 Abrechnung</h3>
+                    
+                    <div id="settlements-list" class="settlements-list">
+                        <!-- Dynamisch generiert -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>💰 Fair teilen, Freundschaft bewahren</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
